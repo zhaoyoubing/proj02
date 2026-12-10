@@ -327,7 +327,7 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
                 nextMatView = mat * matView;
             }
         }
-
+        /*
         // translation along camera axis (first person view)
         if (GLFW_KEY_A == key) {
             //  move left along -X
@@ -354,35 +354,36 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, transStep, 0.0f)); 
             nextMatView = mat * matView;
         }
+        */
 
 
         // translation along world axis
-        if (GLFW_KEY_LEFT == key) {
+        if ((GLFW_KEY_LEFT == key) || (GLFW_KEY_A == key)) {
             //  move left along -X
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(transStep, 0.0f, 0.0f));
             nextMatView = matView * mat;
             nextViewPos.x -= transStep;
-        } else if (GLFW_KEY_RIGHT == key) {
+        } else if ((GLFW_KEY_RIGHT == key) || (GLFW_KEY_D == key)) {
             // move right along X
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(-transStep, 0.0f, 0.0f));
             nextMatView = matView * mat;
             nextViewPos.x += transStep;
-        } else if (GLFW_KEY_UP == key) {
+        } else if ( (GLFW_KEY_UP == key) || (GLFW_KEY_E == key)) {
             // move up along Y
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -transStep, 0.0f));
             nextMatView = matView * mat;
             nextViewPos.y += transStep;
-        } else if (GLFW_KEY_DOWN == key) {
+        } else if ( (GLFW_KEY_DOWN == key) || (GLFW_KEY_Q == key)) {
             // move down along -Y
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, transStep, 0.0f));
             nextMatView = matView * mat;
             nextViewPos.y -= transStep;
-        } else  if ((GLFW_KEY_KP_SUBTRACT == key) || (GLFW_KEY_MINUS == key))  {
+        } else  if ((GLFW_KEY_KP_SUBTRACT == key) || (GLFW_KEY_MINUS == key) || (GLFW_KEY_S == key))  {
             // move backward along +Z
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -transStep));
             nextMatView = matView * mat;
             nextViewPos.z += transStep;
-        } else if ((GLFW_KEY_KP_ADD == key) ||
+        } else if ((GLFW_KEY_KP_ADD == key) || (GLFW_KEY_W == key) ||
             (GLFW_KEY_EQUAL == key) && (mods & GLFW_MOD_SHIFT))  {
             // move forward along -Z
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, transStep));

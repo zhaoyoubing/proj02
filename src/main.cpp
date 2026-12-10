@@ -345,6 +345,14 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
             // move backward along Z
             mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -transStep)); 
             nextMatView = mat * matView;
+        } else if (GLFW_KEY_E == key) {
+            // move upward along Y
+            mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -transStep, 0.0f));
+            nextMatView = mat * matView;
+        } else if (GLFW_KEY_Q == key) {
+            // move downward along -Y
+            mat = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, transStep, 0.0f)); 
+            nextMatView = mat * matView;
         }
 
 
